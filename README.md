@@ -2,7 +2,8 @@
 
 宽基 ETF 成交额与资金动向监控 —— 判断当日国家队（汇金）是否通过宽基 ETF 进场。
 
-> 本项目基于开源项目 [NailX/etf-watchdog](https://github.com/NailX/etf-watchdog) 改造，仅做时区适配以便部署到 GitHub Actions。原仓库未声明开源协议，请尊重原作者权益，仅用于个人学习研究。
+> 本项目基于开源项目 [NailX/etf-watchdog](https://nailx.github.io/etf-watchdog/
+) 改造，仅做时区适配以便部署到 GitHub Actions。原仓库未声明开源协议，请尊重原作者权益，仅用于个人学习研究。
 
 ## 与原版的差异
 
