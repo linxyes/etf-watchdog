@@ -1,0 +1,37 @@
+name: ETF Watchdog 自动更新
+
+# 交易时段每5分钟抓取一次并推送快照（GitHub Actions 定时最小粒度为5分钟）
+# cron 使用 UTC；北京时间 = UTC+8，故 01:00-07:00 UTC 对应 09:00-15:00 北京时间
+on:
+  schedule:
+    - cron: '*/5 1-7 * * 1-5'   # 北京时间 09:00-15:00，周一至周五
+  workflow_dispatch:              # 允许手动触发测试
+
+# 必须授予写权限，脚本才能 git commit + push 回仓库
+permissions:
+  contents: write
+
+# 同一时刻只允许一个实例运行，避免并发 push 冲突
+concurrency:
+  group: etf-watchdog-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 配置 git 身份
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: 运行数据更新并推送
+        run: python3 update_data.py --push
