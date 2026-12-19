@@ -48,7 +48,7 @@
 2. 左侧栏找到 **Pages**（在 "Code and automation" 分组下）
 3. "Build and deployment" → Source 下拉选 **Deploy from a branch**
 4. Branch 选 `main`，右侧目录选 **/ (root)**，点 **Save**
-5. 刷新页面，顶部出现绿色提示 "Your site is live at https://Xlinge419.github.io/etf-watchdog/"
+5. 刷新页面，顶部出现绿色提示 "Your site is live at https://linxyes.github.io/etf-watchdog/"
 
 ### 第4步：启用并测试定时任务
 1. 仓库顶部菜单点 **Actions** 标签
@@ -58,7 +58,7 @@
 5. 若失败：多半是第2步漏传了 `.github/workflows/update.yml`，回到第2步补传
 
 ### 第5步：验证
-1. 打开 `https://Xlinge419.github.io/etf-watchdog/`，能看到 ETF 表格即成功
+1. 打开 `https://linxyes.github.io/etf-watchdog/`，能看到 ETF 表格即成功
 2. 每周一至周五 09:00–15:00（北京时间）自动每5分钟更新；页面 60 秒自动刷新
 3. 想手动刷新数据：Actions → 工作流 → Run workflow
 
